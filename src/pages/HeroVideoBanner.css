@@ -1,0 +1,486 @@
+@font-face {
+  font-family: "Dilemma Sans Medium XP";
+  src: url("../assets/fonts/DilemmaSans-MediumXP.woff2") format("woff2"),
+    url("../assets/fonts/DilemmaSans-MediumXP.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --heading: "Dilemma Sans Medium XP", "Poppins", system-ui, sans-serif;
+  --poppins: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --pink: #801419;
+  --pink2: #801419;
+}
+
+.hero2{
+  position:relative;
+  min-height:98vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background:#000;
+  /* isolation:isolate; */
+}
+
+/* ✅ Slider */
+.hero2__slider { position:absolute; inset:0; z-index:0; }
+
+.hero2__slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  opacity:0;
+  transform:scale(1.06);
+  transition:opacity 900ms ease, transform 6000ms ease;
+  filter:saturate(1.14) contrast(1.10) brightness(1.06);
+}
+
+.hero2__slide.isActive{
+  opacity:1;
+  transform:scale(1.02);
+}
+
+/* overlays */
+.hero2__overlay{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+
+.hero2__vignette{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  
+}
+
+.hero2__grain{
+  position:absolute;
+  inset:-20%;
+  z-index:3;
+  pointer-events:none;
+  opacity:0.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* ✅ Container */
+.hero2__container{
+  position:relative;
+  z-index:4;
+  width:min(1450px, 92%);
+  margin:0 auto;
+  padding:76px 0 44px;
+}
+
+/* ✅ Left alignment wrapper */
+.hero2__leftWrap{
+  max-width:720px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* Badge */
+.hero2__badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(128, 20, 25, 0.527);
+  border:1px solid rgba(255, 255, 255, 0.349);
+  backdrop-filter:blur(14px);
+  color:rgba(255,255,255,0.96);
+  font-size:12.5px;
+  letter-spacing:0.35px;
+  box-shadow:0 18px 60px rgba(0,0,0,0.22);
+  font-family:var(--poppins);
+  width:fit-content;
+}
+
+.hero2__badgeDot{
+  width:9px;height:9px;border-radius:999px;
+  background:#ffd0a3;
+  box-shadow:0 0 0 7px rgba(255,208,163,0.16);
+}
+
+/* Title (simple, not huge) */
+.hero2__title{
+  margin:6px 0 0;
+  font-family:var(--heading);
+  font-size:clamp(30px, 3.2vw, 46px);
+  line-height:1.10;
+  font-weight:700;
+  letter-spacing:-0.4px;
+  color:#fff;
+  text-shadow:0 18px 70px rgba(0,0,0,0.55);
+}
+
+.hero2__accent{
+  color:#ffffff;
+  font-weight:700;
+  font-size: 35px;
+}
+
+/* Typewriter */
+.hero2__typeWrap{
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 70px rgba(0,0,0,0.30);
+  width:fit-content;
+}
+
+.hero2__type{
+  color:rgba(255,255,255,0.96);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:0.15px;
+  font-family:var(--poppins);
+}
+
+.hero2__cursor{
+  color:#fff;
+  animation:blink2 .85s infinite;
+}
+
+@keyframes blink2{
+  0%,49%{opacity:1;}
+  50%,100%{opacity:0;}
+}
+
+/* Desc */
+.hero2__desc{
+  margin:2px 0 0;
+  font-family:var(--poppins);
+  color:rgb(255, 255, 255);
+  font-size:14.5px;
+  line-height:1.75;
+  max-width:78ch;
+  text-shadow:0 12px 50px rgba(0,0,0,0.40);
+}
+
+/* CTA */
+.hero2__cta{
+  margin-top:10px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+}
+
+.heroBtn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 18px;
+  border-radius:14px;
+  font-weight:900;
+  font-size:13px;
+  text-decoration:none;
+  transition:transform .2s ease, filter .2s ease, box-shadow .2s ease;
+  user-select:none;
+  font-family:var(--poppins);
+}
+
+.heroBtn:hover{transform:translateY(-2px);filter:brightness(1.05);}
+.heroBtn:active{transform:translateY(0) scale(.99);}
+
+/* ✅ Pink button */
+.heroBtn--pink{
+  color:#fff;
+  background:linear-gradient(180deg, rgb(128 20 25));
+  border:1px solid rgba(255,255,255,0.22);
+  box-shadow:0 18px 70px rgba(240,85,134,0.30);
+  overflow:hidden;
+}
+
+.heroBtn__shine{
+  position:absolute;
+  inset:-40px;
+  background:radial-gradient(circle, rgba(255,255,255,0.62), transparent 60%);
+  opacity:0;
+  transition:opacity .22s ease;
+}
+
+.heroBtn--pink:hover .heroBtn__shine{opacity:.26;}
+
+.heroBtn--ghost{
+  color:#ffffff;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgb(255, 255, 255);
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 60px rgba(0,0,0,0.26);
+  font-weight: 500;
+}
+
+.heroBtn__arrow{font-size:15px;}
+
+/* Scroll */
+.hero2__scroll{
+  position:absolute;
+  z-index:6;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:rgba(255,255,255,0.82);
+  font-size:15px;
+  letter-spacing:.6px;
+  font-family:var(--poppins);
+}
+
+.mouse2{
+  width:22px;height:34px;
+  border:1px solid rgba(255,255,255,0.55);
+  border-radius:999px;
+  position:relative;
+}
+
+.mouse2::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:8px;
+  width:3px;height:7px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.92);
+  transform:translateX(-50%);
+  animation:wheel2 1.3s infinite;
+}
+
+@keyframes wheel2{
+  0%{transform:translate(-50%,0);opacity:1;}
+  80%{transform:translate(-50%,10px);opacity:0;}
+  100%{opacity:0;}
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero2__container{padding:64px 0 42px;}
+  .hero2__leftWrap{max-width:680px;}
+}
+
+@media (max-width:560px){
+  .hero2__container{padding:56px 0 38px;}
+  .heroBtn{width:100%;}
+  .hero2__cta{justify-content:stretch;}
+  .hero2__typeWrap{width:100%;}
+}
+
+
+/* POPUP WRAPPER */
+
+.weddingPopup{
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.weddingPopup__overlay{
+  position:absolute;
+  inset:0;
+  z-index:999998;
+}
+
+.weddingPopup__card{
+  position:relative;
+  z-index:999999;
+}
+/* overlay */
+
+.weddingPopup__overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(6px);
+}
+
+/* popup card */
+
+.weddingPopup__card{
+  position:relative;
+  width:min(520px,90%);
+  padding:40px;
+  border-radius:20px;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+  0 40px 120px rgba(0,0,0,0.6);
+
+  animation:popupFade .35s ease;
+}
+
+@keyframes popupFade{
+  from{
+    opacity:0;
+    transform:translateY(30px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* close button */
+
+.weddingPopup__close{
+  position:absolute;
+  top:18px;
+  right:18px;
+  border:none;
+  background:none;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* title */
+
+.weddingPopup__title{
+  font-family:var(--heading);
+  font-size:28px;
+  color:#fff;
+  margin-bottom:6px;
+}
+
+.weddingPopup__subtitle{
+  font-family:var(--poppins);
+  font-size:14px;
+  color:rgba(255,255,255,0.75);
+  margin-bottom:22px;
+}
+
+/* form */
+
+.weddingPopup__form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.weddingPopup__form input,
+.weddingPopup__form textarea{
+  width:94%;
+  padding:12px 14px;
+  border-radius:10px;
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+
+  font-family:var(--poppins);
+  font-size:14px;
+}
+
+.weddingPopup__form input::placeholder,
+.weddingPopup__form textarea::placeholder{
+  color:rgba(255,255,255,0.6);
+}
+
+/* submit button */
+
+.popupSubmit{
+  margin-top:6px;
+  padding:13px;
+
+  border:none;
+  border-radius:12px;
+
+  background:linear-gradient(180deg,#801419,#b51f28);
+
+  color:#fff;
+  font-family:var(--poppins);
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:all .25s ease;
+}
+
+.popupSubmit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 15px 40px rgba(128,20,25,0.5);
+}
+
+/* make popup smaller */
+
+.weddingPopup__card{
+  width:min(440px,90%);
+  padding:30px;
+}
+
+/* smaller title */
+
+.weddingPopup__title{
+  font-size:24px;
+  margin-bottom:14px;
+}
+
+/* compact inputs */
+
+.weddingPopup__form input,
+.weddingPopup__form textarea,
+.weddingPopup__form select{
+  padding:10px 12px;
+  font-size:13px;
+}
+
+/* two fields row */
+
+.popupRow{
+  display:flex;
+  gap:10px;
+}
+
+.popupRow input{
+  flex:1;
+}
+
+/* select style */
+
+.weddingPopup__form select{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:10px;
+  color:#fff;
+}
+
+/* smaller button */
+
+.popupSubmit{
+  padding:11px;
+  font-size:13px;
+}
+
+.weddingPopup__form select {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* FIX */
+.weddingPopup__form select option {
+  color: #000;
+  background: #fff;
+}

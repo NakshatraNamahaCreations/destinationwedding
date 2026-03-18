@@ -1,0 +1,274 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+:root{
+  --ls-accent:#caa79f;
+  --ls-accent2:#b48f86;
+  --ls-text:#1f1f1f;
+  --ls-muted:#6b7280;
+  --ls-border: rgba(205, 170, 160, 0.35);
+}
+
+.ls{
+  padding: 40px 0 64px;
+  background: #fff;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.ls__container{
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Heading like screenshot */
+.ls__head{
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.ls__script{
+  font-family: "Great Vibes", cursive;
+  font-size: 38px;
+  color: var(--ls-accent2);
+  margin-bottom: 4px;
+}
+
+.ls__title{
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #151515;
+  font-size: 26px;
+  text-transform: uppercase;
+}
+
+.ls__line{
+  width: 170px;
+  height: 1px;
+  background: rgba(180, 143, 134, 0.55);
+  margin: 14px auto 0;
+}
+
+/* Rows */
+.ls__rows{
+  display: grid;
+  gap: 56px;
+}
+
+/* wrapper to host mid line */
+.ls__rowWrap{
+  position: relative;
+}
+
+.ls__gap{
+  height: 18px;
+}
+
+/* ===========================
+   CENTER LINE + HEART (PER ROW)
+   =========================== */
+.ls__mid{
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ls__midLine{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(180, 143, 134, 0.35);
+}
+
+.ls__heart{
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(180, 143, 134, 0.40);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+  display: grid;
+  place-items: center;
+}
+
+.ls__heartIcon{
+  color: var(--ls-accent2);
+  font-size: 16px;
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   ROW LAYOUT
+   =========================== */
+.ls__row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 34px;
+  position: relative;
+  z-index: 1;
+}
+
+/* image left, card right */
+.ls__row--imgLeft .ls__photoArea{ order: 1; }
+.ls__row--imgLeft .ls__cardWrap{ order: 2; }
+
+/* card left, image right */
+.ls__row--imgRight .ls__photoArea{ order: 2; }
+.ls__row--imgRight .ls__cardWrap{ order: 1; }
+
+/* PHOTO area with tilted frames */
+.ls__photoArea{
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls__frame{
+  position: absolute;
+  width: 480px;
+  height: 300px;
+  border: 1px solid rgba(202,167,159,0.85);
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.10);
+}
+
+.ls__frame--back{ opacity: 0.55; }
+
+.ls__frame--front{
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 22px 56px rgba(0,0,0,0.16);
+}
+
+.tiltA{ transform: rotate(-4deg); }
+.tiltB{ transform: rotate(3deg); }
+
+.ls__photo{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.95) contrast(1.02);
+}
+
+/* TEXT CARD */
+.ls__cardWrap{
+  display: flex;
+  justify-content: center;
+}
+
+.ls__card{
+  width: min(520px, 100%);
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.10);
+  padding: 26px 26px;
+  border-radius: 10px;
+  position: relative;
+}
+
+/* tiny corner detail */
+.ls__card::before{
+  content:"";
+  position:absolute;
+  left: 18px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(180, 143, 134, 0.55);
+}
+
+.ls__cardTitle{
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  color: #2a2a2a;
+  margin: 0 0 10px;
+}
+
+.ls__desc{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ls-muted);
+}
+
+/* ===========================
+   ✅ ANIMATIONS: FADE LEFT/RIGHT
+   =========================== */
+.from-left, .from-right{
+  opacity: 0;
+  transform: translateX(0);
+}
+
+.ls__rowWrap.is-in .from-left{
+  animation: lsFadeLeft 0.85s ease forwards;
+}
+
+.ls__rowWrap.is-in .from-right{
+  animation: lsFadeRight 0.85s ease forwards;
+}
+
+@keyframes lsFadeLeft{
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes lsFadeRight{
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* subtle hover lift */
+.ls__rowWrap.is-in .ls__card:hover{
+  transform: translateY(-3px);
+  transition: transform 180ms ease;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .ls__row{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* remove center line on mobile (optional for clean look) */
+  .ls__mid{
+    display: none;
+  }
+
+  .ls__row--imgLeft .ls__photoArea,
+  .ls__row--imgRight .ls__photoArea{ order: 1; }
+
+  .ls__row--imgLeft .ls__cardWrap,
+  .ls__row--imgRight .ls__cardWrap{ order: 2; }
+
+  .ls__frame{
+    width: 92%;
+    height: 240px;
+  }
+  .ls__photoArea{
+    min-height: 260px;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .ls__rowWrap.is-in .from-left,
+  .ls__rowWrap.is-in .from-right{
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,604 @@
+/* =================================================
+   Header: Transparent at top, White on scroll
+================================================= */
+.hdr2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+
+  height: 86px;
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+
+  transition: background 220ms ease, box-shadow 220ms ease, border 220ms ease;
+}
+
+.hdr2--scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.10);
+}
+
+/* ✅ Full width so logo can sit at left corner */
+.hdr2__inner {
+  width: 100%;
+  margin: 0;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+/* =================================================
+   Logo
+================================================= */
+.hdr2__brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hdr2__logo {
+  height: 205px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.hdr2--scrolled .hdr2__logo {
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
+}
+
+/* =================================================
+   Nav
+================================================= */
+.hdr2__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hdr2__link {
+  position: relative;
+  text-decoration: none;
+
+  /* ✅ Poppins for nav menu */
+  font-family: "Poppins", sans-serif;
+
+  /* you can tweak these */
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+
+  color: rgba(0, 0, 0, 0.96);
+
+  padding: 10px 10px;
+  border-radius: 14px;
+
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.hdr2__link:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.14);
+}
+
+/* underline */
+.hdr2__link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd0a3, #f6d7ff);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+.hdr2__link:hover::after {
+  transform: scaleX(1);
+}
+
+.hdr2--scrolled .hdr2__link {
+  color: rgba(18, 18, 18, 0.82);
+  text-shadow: none;
+}
+.hdr2--scrolled .hdr2__link:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* =================================================
+   Actions
+================================================= */
+.hdr2__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hdr2__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 950;
+  font-size: 13px;
+
+  color: rgba(255,255,255,0.96);
+  padding: 10px 12px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(10px);
+
+  text-shadow: 0 10px 25px rgba(0,0,0,0.45);
+
+  transition: transform 180ms ease, filter 180ms ease, background 180ms ease;
+}
+.hdr2__call:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.hdr2--scrolled .hdr2__call {
+  color: rgba(18,18,18,0.86);
+  text-shadow: none;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.hdr2__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 950;
+  font-size: 16px;
+
+  color: #ffffff;
+  background: linear-gradient(90deg, #801419);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 18px 55px rgba(255, 208, 163, 0.22);
+  overflow: hidden;
+
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.hdr2__btnGlow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle, rgba(255,255,255,0.65), transparent 60%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.hdr2__btn:hover .hdr2__btnGlow { opacity: 0.30; }
+.hdr2__btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* =================================================
+   Burger
+================================================= */
+.hdr2__burger {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(10px);
+  display: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hdr2__burger span {
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.95);
+  margin: 6px 0;
+  transition: transform 200ms ease, opacity 200ms ease, background 200ms ease;
+}
+
+.hdr2--scrolled .hdr2__burger {
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(0,0,0,0.03);
+}
+.hdr2--scrolled .hdr2__burger span {
+  background: rgba(18,18,18,0.90);
+}
+
+.hdr2__burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hdr2__burger.is-open span:nth-child(2) { opacity: 0; }
+.hdr2__burger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* =================================================
+   Drawer
+================================================= */
+.hdr2Drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.hdr2Drawer--open { pointer-events: auto; }
+
+.hdr2Drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.hdr2Drawer--open .hdr2Drawer__backdrop { opacity: 1; }
+
+.hdr2Drawer__panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: min(360px, calc(100% - 24px));
+  border-radius: 22px;
+  padding: 14px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 26px 90px rgba(0,0,0,0.20);
+  transform: translateY(-10px) translateX(16px);
+  opacity: 0;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+.hdr2Drawer--open .hdr2Drawer__panel {
+  transform: translateY(0px) translateX(0px);
+  opacity: 1;
+}
+
+.hdr2Drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 6px 10px;
+}
+
+.hdr2Drawer__logo { height: 52px; width: auto; object-fit: contain; }
+
+.hdr2Drawer__close {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: rgba(0,0,0,0.04);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(18,18,18,0.9);
+}
+
+.hdr2Drawer__links {
+  display: grid;
+  gap: 10px;
+  padding: 10px 6px;
+}
+.hdr2Drawer__links a {
+  text-decoration: none;
+  padding: 12px 12px;
+  border-radius: 14px;
+
+  /* ✅ Poppins in drawer links too */
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+
+  color: rgba(18,18,18,0.9);
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.hdr2Drawer__cta { display: grid; gap: 10px; padding: 8px 6px 10px; }
+.hdr2Drawer__btn {
+  text-decoration: none;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight: 950;
+  color: #200d14;
+  background: linear-gradient(90deg, #bf3561);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.hdr2Drawer__ghost {
+  text-decoration: none;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight: 950;
+  color: rgba(18,18,18,0.92);
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.hdr2Drawer__note {
+  padding: 10px 10px 6px;
+  color: rgba(18,18,18,0.62);
+  font-weight: 700;
+  line-height: 1.5;
+  font-size: 12.8px;
+}
+
+/* =================================================
+   Responsive
+================================================= */
+@media (max-width: 980px) {
+  .hdr2__nav { display: none; }
+  .hdr2__burger { display: inline-block; }
+}
+
+@media (max-width: 560px) {
+  .hdr2__call { display: none; }
+  .hdr2__logo { height: 60px; }
+  .hdr2__inner { padding: 0 14px; }
+}
+/* =================================================
+   ✅ Luxury Modal + Form (Plan my wedding)
+================================================= */
+
+.hdr2Modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.hdr2Modal--open {
+  pointer-events: auto;
+}
+
+.hdr2Modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.hdr2Modal--open .hdr2Modal__backdrop {
+  opacity: 1;
+}
+
+.hdr2Modal__panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) scale(0.98);
+  width: min(760px, calc(100% - 24px));
+  border-radius: 26px;
+  background: rgba(255,255,255,0.94);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: 0 40px 140px rgba(0,0,0,0.35);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: transform 240ms ease, opacity 240ms ease;
+  overflow: hidden;
+}
+
+.hdr2Modal--open .hdr2Modal__panel {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hdr2Modal__head {
+  padding: 18px 18px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(128,20,25,0.10), transparent 52%),
+    linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.92));
+}
+
+.hdr2Modal__kicker {
+  font-weight: 950;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: rgba(128,20,25,0.86);
+}
+
+.hdr2Modal__title {
+  margin-top: 8px;
+  font-weight: 950;
+  font-size: 18px;
+  color: rgba(18,18,18,0.92);
+}
+
+.hdr2Modal__sub {
+  margin-top: 6px;
+  font-weight: 650;
+  font-size: 13.5px;
+  color: rgba(18,18,18,0.62);
+  line-height: 1.55;
+  max-width: 520px;
+}
+
+.hdr2Modal__close {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: rgba(0,0,0,0.04);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 950;
+  color: rgba(18,18,18,0.9);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.hdr2Modal__close:hover {
+  transform: translateY(-1px);
+  background: rgba(0,0,0,0.06);
+}
+
+/* Form */
+.hdr2Form {
+  padding: 16px 18px 18px;
+}
+
+.hdr2Form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hdr2Field label {
+  display: block;
+  font-weight: 750;
+  font-size: 12.5px;
+  color: rgba(18,18,18,0.72);
+  margin-bottom: 8px;
+}
+
+.hdr2Field input,
+.hdr2Field select,
+.hdr2Field textarea {
+  width: 100%;
+  outline: none;
+  border-radius: 16px;
+  padding: 12px 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: rgba(18,18,18,0.9);
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.10);
+  transition: border 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.hdr2Field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.hdr2Field input:focus,
+.hdr2Field select:focus,
+.hdr2Field textarea:focus {
+  border-color: rgba(128,20,25,0.26);
+  box-shadow: 0 18px 60px rgba(128,20,25,0.12);
+}
+
+.hdr2Field--full {
+  grid-column: 1 / -1;
+}
+
+/* Footer */
+.hdr2Form__footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 14px;
+}
+
+.hdr2Form__note {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: rgba(18,18,18,0.62);
+}
+
+.hdr2Submit {
+  border: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight: 950;
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(90deg, #801419, #2a0a12);
+  box-shadow: 0 18px 60px rgba(128,20,25,0.22);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.hdr2Submit:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.hdr2Submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Toast */
+.hdr2Toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 220;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(18,18,18,0.92);
+  color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.28);
+  font-weight: 750;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .hdr2Form__grid {
+    grid-template-columns: 1fr;
+  }
+  .hdr2Modal__panel {
+    top: 52%;
+  }
+}
+/* ✅ Call icon (visible) */
+.hdr2__callIconWrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.24);
+}
+
+.hdr2__callIcon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+  filter: brightness(1.1);
+}
+
+/* when scrolled, make icon dark */
+.hdr2--scrolled .hdr2__callIconWrap {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.10);
+}
+
+.hdr2--scrolled .hdr2__callIcon {
+  filter: none;
+}
+
+/* ✅ Fallback: if you still keep hdr2__callDot anywhere */
+.hdr2__callDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #2cff9a;
+  box-shadow: 0 0 0 4px rgba(44,255,154,0.18);
+}

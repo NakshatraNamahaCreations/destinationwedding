@@ -1,0 +1,419 @@
+@font-face {
+  font-family: "Dilemma Sans Medium XP";
+  src: url("../assets/fonts/DilemmaSans-MediumXP.woff2") format("woff2"),
+       url("../assets/fonts/DilemmaSans-MediumXP.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.timeless-memories-section {
+  padding: 4.2rem 0;
+  background: #fdfbf7;
+}
+
+.timeless-memories-section .container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Heading */
+.timeless-header--center { text-align: center; margin-bottom: 2.2rem; }
+
+.timeless-title--hero {
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #1f1a18;
+  margin: 0 0 0.75rem;
+}
+
+.timeless-accent { color: rgb(128 20 25); }
+
+.timeless-desc--center {
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.02rem;
+  color: #4f4a47;
+  line-height: 1.6;
+}
+
+.timeless-underline {
+  display: block;
+  width: 140px;
+  height: 3px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: rgb(128 20 25);
+  opacity: 0.9;
+}
+
+/* ✅ Layout: LEFT BIGGER, RIGHT SMALLER */
+.timeless-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr; /* ✅ left bigger */
+  gap: 26px;
+  align-items: start;
+}
+
+/* LEFT TIMELINE */
+.timeless-timeline {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+}
+
+.timeless-timeline-inner {
+  position: relative;
+  padding-left: 26px;
+}
+
+.timeless-timeline-rail {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-image: radial-gradient(circle, rgb(128 20 25));
+  background-size: 2px 10px;
+  background-repeat: repeat-y;
+  opacity: 0.9;
+}
+
+.timeless-timeline-item {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 14px 14px 14px 0; /* ✅ bigger padding */
+  margin: 8px 0;
+  border-radius: 16px;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.timeless-timeline-item:hover {
+  transform: translateX(2px);
+  background: rgba(214, 70, 115, 0.06);
+}
+
+.timeless-timeline-dot {
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid rgb(128 20 25);
+  box-shadow: 0 10px 20px rgba(214,70,115,0.12);
+  flex: 0 0 auto;
+}
+
+.timeless-timeline-text { 
+  padding: 7px;
+  display: flex; flex-direction: column; }
+
+.timeless-timeline-step {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px; /* ✅ bigger */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7a75;
+  font-weight: 800;
+}
+
+.timeless-timeline-title {
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+  font-size: 30px; /* ✅ bigger title */
+  font-weight: 600;
+  color: #000000;
+  margin-top: 6px;
+  line-height: 1.18;
+}
+
+.timeless-timeline-sub {
+  margin-top: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem; /* ✅ readable */
+  line-height: 1.55;
+  color: #5f5a57;
+  max-width: 360px;
+}
+
+.timeless-timeline-item.is-active {
+  background: rgba(214, 70, 115, 0.08);
+}
+
+.timeless-timeline-item.is-active .timeless-timeline-dot {
+  background: rgb(128 20 25);
+  border-color: rgb(128 20 25);
+  box-shadow: 0 18px 36px rgba(214,70,115,0.25);
+}
+
+.timeless-timeline-item.is-active .timeless-timeline-title {
+  color: rgb(128 20 25);
+}
+
+.timeless-timeline-glow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 110px;
+  height: 52px;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(214,70,115,0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.timeless-timeline-item.is-active .timeless-timeline-glow { opacity: 1; }
+
+/* ✅ RIGHT SIDE (smaller overall) */
+.timeless-cards--right {
+  width: 100%;
+  max-width: 760px; /* ✅ right block smaller */
+  justify-self: end; /* ✅ push to right */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Card */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.timeless-card {
+  position: relative;
+  background: #fff;
+  border-radius: 22px;
+  padding: 30px;
+  border: 1px solid rgba(212, 176, 165, 0.55);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.06), 0 2px 10px rgba(0,0,0,0.03);
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.timeless-card:hover {
+  box-shadow: 0 26px 70px rgba(0,0,0,0.10), 0 6px 18px rgba(0,0,0,0.05);
+  transform: translateY(-3px);
+}
+
+.timeless-card-sheen {
+  position: absolute;
+  left: -40%;
+  bottom: -60px;
+  width: 60%;
+  height: 140px;
+  background: radial-gradient(closest-side, rgba(214,70,115,0.14), transparent 70%);
+  transform: rotate(8deg);
+  opacity: 0.7;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* ✅ keep images RIGHT on desktop/tablet */
+.timeless-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1.6rem;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+.timeless-card-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.timeless-card-images {
+  flex: 0 0 380px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+/* Content */
+.timeless-step-row { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+
+.timeless-step-pill {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #2f2a28;
+  background: rgba(214, 70, 115, 0.08);
+  border: 1px solid rgba(214, 70, 115, 0.25);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.timeless-step-line { height: 1px; flex: 1; background: rgba(212, 176, 165, 0.55); }
+
+.timeless-names {
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1f1a18;
+  margin: 0 0 0.55rem;
+}
+
+.timeless-text {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.98rem;
+  color: #5f5a57;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+
+/* Tags */
+.timeless-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+.timeless-tag {
+  padding: 7px 12px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(212, 176, 165, 0.45);
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.84rem;
+  color: #3e3633;
+}
+
+/* CTA */
+.timeless-mini-cta { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.timeless-mini-cta-text { font-family: "Poppins", sans-serif; font-size: 0.95rem; color: #3c3431; font-weight: 700; }
+
+.timeless-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  color: #2f2a28;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(214, 70, 115, 0.08);
+  border: 1px solid rgba(214, 70, 115, 0.20);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.timeless-inline-cta:hover { transform: translateY(-1px); background: rgba(214, 70, 115, 0.12); }
+.timeless-inline-cta-icon svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Images */
+.timeless-main-img {
+  width: 220px;
+  height: 175px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 176, 165, 0.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.timeless-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.timeless-side-block { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.timeless-sec-img {
+  width: 130px;
+  height: 175px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 176, 165, 0.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.timeless-sec-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.timeless-card:hover .timeless-main-img img,
+.timeless-card:hover .timeless-sec-img img {
+  transform: scale(1.04);
+}
+
+/* .timeless-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #d64673;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  width: fit-content;
+  box-shadow: 0 14px 28px rgba(214,70,115,0.25);
+} */
+
+.timeless-learn-btn:hover {
+  background: #c43a64;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(214,70,115,0.35);
+}
+
+.timeless-learn-icon svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .timeless-layout { grid-template-columns: 360px 1fr; }
+  .timeless-cards--right { max-width: 700px; }
+  .timeless-card-images { flex: 0 0 340px; }
+}
+
+@media (max-width: 992px) {
+  .timeless-layout { grid-template-columns: 1fr; }
+  .timeless-timeline { position: relative; top: 0; }
+  .timeless-cards--right { max-width: 100%; justify-self: stretch; }
+  .timeless-card-inner { flex-wrap: wrap; }
+  .timeless-card-images { flex: 1 1 100%; }
+}
+
+@media (max-width: 768px) {
+  .timeless-side-block { display: none; }
+  .timeless-card { padding: 1.2rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

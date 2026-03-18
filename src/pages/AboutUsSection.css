@@ -1,0 +1,377 @@
+/* AboutUsSection.css */
+
+/* ✅ Local font: Dilemma Sans Medium XP */
+@font-face {
+  font-family: "Dilemma Sans Medium XP";
+  src: url("../assets/fonts/DilemmaSans-MediumXP.woff2") format("woff2"),
+    url("../assets/fonts/DilemmaSans-MediumXP.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --aus-ink: #2a1c22;
+  --aus-muted: rgba(42, 28, 34, 0.72);
+
+  --aus-pink: rgb(128 20 25);
+  --aus-pink2: rgb(128 20 25);
+
+  --shadow2: 0 10px 28px rgba(0, 0, 0, 0.12);
+
+  --poppins: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+
+  --r: 999px;
+}
+
+/* page bg */
+.aus {
+  padding: 32px 0;
+  background: #fff;
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+}
+
+/* main block */
+.aus__wrap {
+  width: min(1380px, 92%);
+  margin: 0 auto;
+  border-radius: 14px;
+  position: relative;
+  padding: 34px 34px 28px;
+  overflow: hidden;
+}
+
+.aus__wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* petals */
+.aus__petal {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(240, 85, 134, 0.35);
+  border-radius: 14px 14px 14px 0;
+  transform: rotate(45deg);
+  animation: petalFloat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.aus__petal--1 { left: 26px; top: 34px; animation-delay: 0s; }
+.aus__petal--2 { left: 46%; top: 44px; animation-delay: 1s; opacity: 0.25; }
+.aus__petal--3 { right: 42px; top: 30px; animation-delay: 2s; opacity: 0.25; }
+.aus__petal--4 { right: 28%; bottom: 54px; animation-delay: 3s; opacity: 0.18; }
+.aus__petal--5 { left: 30%; bottom: 44px; animation-delay: 4s; opacity: 0.18; }
+
+@keyframes petalFloat {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-10px) rotate(45deg); }
+}
+
+/* TOP ROW */
+.ausTop {
+  display: grid;
+  grid-template-columns: 240px 1fr 330px;
+  align-items: center;
+  gap: 28px;
+}
+
+/* circles */
+.ausCircle {
+  border-radius: var(--r);
+  overflow: hidden;
+  position: relative;
+  border: 8px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* circle images base */
+.ausCircle__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+/* ✅ little zoom for left */
+.ausCircle__img--left {
+  transform: scale(1.04);
+}
+
+/* ✅ little zoom for right */
+.ausCircle__img--right {
+  transform: scale(1.03);
+}
+
+.ausCircle--left {
+  width: 210px;
+  height: 210px;
+  justify-self: start;
+}
+
+/* ✅ UPDATED: right circle bigger */
+.ausCircle--right {
+  width: 320px;   /* was 290px */
+  height: 320px;  /* was 290px */
+  justify-self: end;
+}
+
+/* center content */
+.ausTop__content {
+  text-align: left;
+  padding-right: 10px;
+}
+
+.ausTop__title {
+  margin: 0;
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+  font-size: 46px;
+  line-height: 1.08;
+  font-weight: 700;
+  color: var(--aus-ink);
+  letter-spacing: -0.5px;
+}
+
+.ausTop__sub {
+  margin: 14px 0 18px;
+  font-family: var(--poppins);
+  color: rgba
+#000000b3
+(0, 0, 0, 0.7);
+  line-height: 1.65;
+  font-size: 15px;
+  max-width: 75ch;
+}
+
+/* button */
+.ausBtn {
+  border: 0;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: var(--poppins);
+  background: linear-gradient(180deg, rgb(128 20 25));
+  box-shadow: 0 14px 24px rgba(240, 85, 134, 0.32);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ausBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 32px rgba(240, 85, 134, 0.42);
+}
+
+/* play badge */
+.ausPlayBadge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+.ausPlayBadge__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px dashed rgba(255, 255, 255, 0.95);
+  opacity: 0.95;
+  animation: spin 9s linear infinite;
+}
+.ausPlayBadge__btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: var(--aus-pink);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  transform: translateX(2px);
+  z-index: 2;
+}
+.ausPlayBadge__txt {
+  position: absolute;
+  bottom: -14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(42, 28, 34, 0.65);
+  font-family: var(--poppins);
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* BOTTOM ROW */
+.ausBottom {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+/* stats */
+.ausStats {
+  text-align: left;
+  padding: 10px 0 0;
+}
+.ausStat + .ausStat {
+  margin-top: 18px;
+}
+.ausStat__num {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--aus-ink);
+  letter-spacing: -0.8px;
+}
+.ausStat__lbl {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(42, 28, 34, 0.62);
+  font-weight: 600;
+}
+
+/* cards */
+.ausCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ausCard {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 14px;
+  border-radius: 18px;
+  transition: transform 180ms ease;
+}
+.ausCard:hover {
+  transform: translateY(-3px);
+}
+
+/* ✅ UPDATED: bottom card images a bit more height */
+.ausCard__imgWrap {
+  width: 160px;
+  height: 240px;        /* was 210px */
+  border-radius: 999px; /* capsule / oval */
+  overflow: hidden;
+  border: 8px solid rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow2);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.ausCard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+}
+
+.ausCard__img--card1 { transform: scale(1.03); }
+.ausCard__img--card2 { transform: scale(1.02); }
+
+.ausCard__text { text-align: left; }
+
+.ausCard__title2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--aus-ink);
+}
+
+.ausCard__desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+.ausCard__link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--aus-pink);
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .ausTop {
+    grid-template-columns: 180px 1fr 260px;
+  }
+
+  .ausCircle--left { width: 170px; height: 170px; }
+
+  /* ✅ right circle still bigger on tablet */
+  .ausCircle--right { width: 250px; height: 250px; } /* was 220px */
+
+  .ausTop__title { font-size: 38px; }
+
+  .ausBottom { grid-template-columns: 1fr; }
+
+  .ausStats {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .ausCards { grid-template-columns: 1fr; }
+
+  /* ✅ keep card image height good on tablet */
+  .ausCard__imgWrap {
+    height: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .aus__wrap { padding: 22px 16px 18px; }
+
+  .ausTop {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .ausTop__content { text-align: center; padding-right: 0; }
+
+  .ausTop__title { font-size: 34px; }
+
+  .ausTop__sub {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 60ch;
+  }
+
+  .ausCircle--left,
+  .ausCircle--right {
+    justify-self: center;
+  }
+
+  .ausStats { justify-content: center; }
+
+  .ausCard { grid-template-columns: 1fr; text-align: center; }
+  .ausCard__text { text-align: center; }
+
+  .ausCard__imgWrap { margin: 0 auto; }
+}

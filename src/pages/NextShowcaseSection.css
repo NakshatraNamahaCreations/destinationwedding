@@ -1,0 +1,171 @@
+/* NextShowcaseSection.css */
+
+/* ✅ Dilemma font (same setup like your previous sections) */
+@font-face {
+  font-family: "Dilemma Sans Medium XP";
+  src: url("../assets/fonts/DilemmaSans-MediumXP.woff2") format("woff2"),
+    url("../assets/fonts/DilemmaSans-MediumXP.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ✅ Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+.nx {
+  padding: 34px 0;
+  overflow: hidden;
+}
+
+.nx--pink {
+  /* screenshot-like coral/pink */
+  background: linear-gradient(90deg, #801419);
+  margin-top: 70px;
+}
+
+.nx__container {
+  width: min(1240px, 94%);
+  margin: 0 auto;
+  
+}
+
+/* row */
+.nx__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* card */
+.nxCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: center;
+
+  padding: 14px 16px;
+  border-radius: 10px;
+
+  /* screenshot has light grey card */
+  background: rgba(235, 235, 235, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms ease, transform 700ms ease, box-shadow 200ms ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.nx.is-in .nxCard {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* image */
+.nxCard__imgWrap {
+  height: 116px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.nxCard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* content */
+.nxCard__content {
+  text-align: left;
+}
+
+.nxCard__title {
+  margin: 0;
+  font-family: "Dilemma Sans Medium XP", "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: #000000; /* title is white in screenshot */
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.nxCard__text {
+  margin: 8px 0 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.88); /* screenshot text is white */
+  max-width: 46ch;
+}
+
+/* small underline */
+.nxCard__underline {
+  margin-top: 10px;
+  width: 92px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  opacity: 0.75;
+}
+
+/* hover effect */
+.nxCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.16);
+}
+
+/* shine sweep */
+.nxCard__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 52%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+.nxCard:hover .nxCard__shine {
+  opacity: 1;
+  animation: nxShine 1.05s ease;
+}
+@keyframes nxShine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .nx__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nxCard {
+    grid-template-columns: 1fr;
+  }
+  .nxCard__imgWrap {
+    height: 160px;
+  }
+  .nxCard__title {
+    font-size: 18px;
+  }
+}
